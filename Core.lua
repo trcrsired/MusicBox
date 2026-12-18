@@ -10,7 +10,11 @@ local LoadAddOn = C_AddOns.LoadAddOn
 --------------------------------------------------------------------------------------
 
 function MusicBox:PlayMainlineMusic(subzone)
-	local mainline_music = self.db.profile.mainline_music
+	local profile = self.db.profile
+	local mainline_music = profile.mainline_music
+	if mainline_music == nil and WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+		mainline_music = profile.game_music
+	end
 	if mainline_music then
 		local mainlinefunction = MusicBox.mainlinefunction
 		if mainlinefunction == nil then
