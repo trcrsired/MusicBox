@@ -31,7 +31,11 @@ local mainline_music_option_tb =
 	type = "toggle",
 	set = function(_,val)
 		MusicBox.db.profile.mainline_music = val
-		MusicBox:ZONE_CHANGED_NEW_AREA()
+		if val then
+			MusicBox:OnEnable()
+		else
+			MusicBox:UpdateWorld(MusicBox:GetProfileType())
+		end
 	end,
 	get = function()
 		return MusicBox.db.profile.mainline_music
@@ -51,8 +55,13 @@ local playlist =
 			type = "toggle",
 			set = function(_,val)
 				MusicBox.db.profile.game_music = val
+				if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+					MusicBox.db.profile.mainline_music = val
+				end
 				if val then
 					MusicBox:OnEnable()
+				else
+					MusicBox:UpdateWorld(MusicBox:GetProfileType())
 				end
 			end,
 			get = function()

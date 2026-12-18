@@ -26,6 +26,7 @@ function MusicBox:OnInitialize()
 			playlists = {},
 			playing = true,
 			game_music = ismainline,
+			mainline_music = ismainline,
 			game_music_use_path = not ismainline
 		}
 	})
