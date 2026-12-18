@@ -55,7 +55,7 @@ local instance_playlist =
 		type = "toggle",
 		set = function(info,val)
 			MusicBox.db.profile["enable_"..info[1]] = val
-			MusicBox:PLAYER_UPDATE_RESTING()
+			MusicBox:UpdateWorld(MusicBox:GetProfileType())
 		end,
 		get = function(info)
 			return MusicBox.db.profile["enable_"..info[1]]

@@ -7,6 +7,9 @@ local MusicBox_Icon = AceAddon:NewAddon("MusicBox_Icon","AceTimer-3.0")
 local math_floor = math.floor
 local string_format = string.format
 local IsControlKeyDown = IsControlKeyDown
+local C_CVar = C_CVar
+local GetCVar = (C_CVar and C_CVar.GetCVar) or GetCVar
+local SetCVar = (C_CVar and C_CVar.SetCVar) or SetCVar
 
 local LDB = LibStub("LibDataBroker-1.1"):NewDataObject("MusicBox",{
 	type = "data source",
@@ -38,19 +41,20 @@ function LDB:OnScroll(d)
 	else
 		cvar = "Sound_MusicVolume"
 	end
-	local music_vol = GetCVar(cvar)
-	if d==-1 then
+	local music_vol = tonumber(GetCVar(cvar)) or 0
+	if d == -1 then
 		music_vol = music_vol - 0.1
 		if music_vol < 0 then
 			music_vol = 0
 		end
 	else
 		music_vol = music_vol + 0.1
-		if 1<music_vol then
+		if music_vol > 1 then
 			music_vol = 1
 		end
 	end
-	SetCVar(cvar,music_vol)
+	music_vol = math.floor(music_vol * 10 + 0.5) / 10
+	SetCVar(cvar, music_vol)
 end
 
 local function convert_sec_to_xx_xx_xx(value)

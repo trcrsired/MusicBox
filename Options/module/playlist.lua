@@ -7,6 +7,11 @@ local L = AceLocale:GetLocale("MusicBox_Options")
 local wipe = wipe
 local pairs = pairs
 local MusicBox_RemovePlaylist = MusicBox.RemovePlaylist
+local C_AddOns = C_AddOns
+if C_AddOns == nil then
+	C_AddOns = _G
+end
+local LoadAddOn = C_AddOns.LoadAddOn
 
 local order = 0
 local function get_order()

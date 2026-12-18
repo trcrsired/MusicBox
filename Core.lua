@@ -66,6 +66,7 @@ function MusicBox:OnEnable()
 	self:RegisterEvent("ZONE_CHANGED")
 	self:RegisterEvent("ZONE_CHANGED_INDOORS", "ZONE_CHANGED")
 	self:RegisterEvent("PLAYER_UNGHOST","ZONE_CHANGED")
+	self:RegisterEvent("PLAYER_LOGOUT")
 --	C_Timer.After(2.0,function() MusicBox:PLAYER_UPDATE_RESTING() end)
 end
 

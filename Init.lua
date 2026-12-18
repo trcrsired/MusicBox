@@ -36,7 +36,6 @@ function MusicBox:OnInitialize()
 	self:RegisterEvent("PET_BATTLE_CLOSE","LOADING_SCREEN_DISABLED")
 	self:RegisterEvent("CINEMATIC_STOP","LOADING_SCREEN_DISABLED")
 	self:RegisterEvent("SOUND_DEVICE_UPDATE","LOADING_SCREEN_DISABLED")
-	self:SecureHook("SetCVar")
 	self:SecureHook("PlayMusic","HookPlayMusic")
 	self:SecureHook("StopMusic","HookStopMusic")
 end
