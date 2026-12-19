@@ -3,5 +3,6 @@
 	<Script file="playlist.lua"/>
 	<Script file="song.lua"/>
 	<Script file="search.lua"/>
+	<Script file="pwa.lua"/>
 	<Script file="instance.lua"/>
 </Ui>
