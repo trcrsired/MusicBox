@@ -339,7 +339,7 @@ MusicBox_Options:push("pwa", {
     args = {
         intro = {
             order = get_order(),
-            name = L["In PWA Player, use 'Export as WoW MusicBox' in a playlist or external storage folder menu, then paste the Lua table below."],
+            name = L["In PWA Player, use 'Export as -> WoW MusicBox' in a playlist or external storage folder menu, then paste the Lua table below."],
             type = "description",
             width = "full",
         },
