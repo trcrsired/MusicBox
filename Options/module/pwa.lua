@@ -18,6 +18,13 @@ local function parse_lua_playlist(text)
 
     local pos = 1
     local len = #text
+    if len == 0 or not string.find(text, "%S") then
+        return nil, "no Lua table provided"
+    end
+    -- Skip a UTF-8 BOM if the table was pasted from a downloaded file.
+    if string.byte(text, 1) == 239 and string.byte(text, 2) == 187 and string.byte(text, 3) == 191 then
+        pos = 4
+    end
 
     local function current()
         return string.sub(text, pos, pos)
@@ -385,6 +392,7 @@ MusicBox_Options:push("pwa", {
             order = get_order(),
             name = L["Playlist Name"],
             type = "input",
+            setOnChange = true,
             width = "full",
             get = function()
                 return playlist_name
@@ -399,6 +407,7 @@ MusicBox_Options:push("pwa", {
             desc = L["Paste the Lua table exported by PWA Player here."],
             type = "input",
             multiline = true,
+            setOnChange = true,
             width = "full",
             get = function()
                 return lua_text
