@@ -3,7 +3,7 @@
 ## Title: MusicBox
 ## SavedVariables: MusicBoxDB
 ## Version: @project-date-iso@
-## OptionalDeps: Ace3
+## OptionalDeps: Ace3, LibSharedMedia-3.0, AceGUI-3.0-SharedMediaWidgets, LibDataBroker-1.1, LibDBIcon-1.0
 
 #@no-lib-strip@
 Libs\LibStub\LibStub.lua
@@ -18,6 +18,9 @@ Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
 Libs\AceGUI-3.0\AceGUI-3.0.xml
 Libs\AceGUI-3.0-SharedMediaWidgets\widget.xml
 Libs\AceConfig-3.0\AceConfig-3.0.xml
+..\MusicBox_Icon\Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+..\MusicBox_Icon\Libs\LibDBIcon-1.0\lib.xml
+..\MusicBox_Options\Libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
 #@end-no-lib-strip@
 
 Init.lua

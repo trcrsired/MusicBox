@@ -1,9 +1,8 @@
 local LibStub = LibStub
 local AceAddon = LibStub("AceAddon-3.0")
-local AceLocale = LibStub("AceLocale-3.0")
 local MusicBox = AceAddon:GetAddon("MusicBox")
 local MusicBox_Options = AceAddon:GetAddon("MusicBox_Options")
-local L = AceLocale:GetLocale("MusicBox_Options")
+local L = MusicBox_Options_Locale
 
 local PWA_PLAYER_URL = "https://pwa-player.pages.dev"
 local PWA_STORE_URL = "https://pwa-store-7x5.pages.dev"
