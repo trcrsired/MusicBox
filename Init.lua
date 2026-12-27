@@ -1,3 +1,4 @@
+-- CurseForge release build trigger
 local LibStub = LibStub
 local MusicBox = LibStub("AceAddon-3.0"):NewAddon("MusicBox","AceEvent-3.0","AceConsole-3.0","AceTimer-3.0","AceHook-3.0")
 
