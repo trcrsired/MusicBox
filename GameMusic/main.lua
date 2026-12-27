@@ -96,7 +96,7 @@ local function add_area_songs(areaid,mainlineplaylist,isnight,iswinterveil)
 	end
 end
 
-function MusicBox.mainlinefunction(subzonechanged)
+function MusicBox.GetMainlinePlaylist()
 	local mapID = C_Map_GetBestMapForUnit("player")
 	if mapID == nil then
 		return
@@ -145,6 +145,13 @@ function MusicBox.mainlinefunction(subzonechanged)
 		end
 	end
 	if #mainlineplaylist ~= 0 then
+		return mainlineplaylist
+	end
+end
+
+function MusicBox.mainlinefunction(subzonechanged)
+	local mainlineplaylist = MusicBox.GetMainlinePlaylist()
+	if mainlineplaylist then
 		if subzonechanged then
 			MusicBox:SetAwaitPlayList(mainlineplaylist)
 		else

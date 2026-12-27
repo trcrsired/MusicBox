@@ -29,14 +29,54 @@ function MusicBox:PlayMainlineMusic(subzone)
 	end
 end
 
+function MusicBox:GetGameMusicPlaylist()
+	local build = MusicBox.GetMainlinePlaylist
+	if build == nil then
+		LoadAddOn("MusicBox_GameMusic")
+		build = MusicBox.GetMainlinePlaylist
+	end
+	if build then
+		local ok, playlist = pcall(build)
+		if ok and playlist and #playlist > 0 then
+			return playlist
+		end
+	end
+end
+
 function MusicBox:UpdateWorld(pt,subzone)
 	if InCinematic() then
 		self:Stop()
 	end
 	local profile = self.db.profile
-	local playlist = profile[pt]
-	if playlist then
-		self:PlayPlaylist(self:GetPlaylist(playlist))
+	local playlist_name = profile[pt]
+	if playlist_name then
+		local playlist = self:GetPlaylist(playlist_name)
+		if profile["game_music_with_playlist_"..pt] then
+			local gameplaylist = self:GetGameMusicPlaylist()
+			if gameplaylist then
+				local combined = {}
+				if playlist then
+					for i = 1, #playlist do
+						combined[#combined + 1] = playlist[i]
+					end
+				end
+				for i = 1, #gameplaylist do
+					combined[#combined + 1] = gameplaylist[i]
+				end
+				if #combined > 0 then
+					playlist = combined
+				end
+			end
+		end
+		if playlist then
+			if subzone then
+				self:SetAwaitPlayList(playlist)
+			else
+				self:PlayPlaylist(playlist)
+			end
+		else
+			self:Stop()
+		end
 	else
 		if not UnitIsGhost("player") then
 			if self:PlayMainlineMusic(subzone) then

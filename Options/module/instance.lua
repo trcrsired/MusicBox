@@ -36,19 +36,37 @@ local Playlist =
 	width = "full",
 }
 
+local game_music_with_playlist =
+{
+	order = get_order(),
+	name = L["Play Game Music with Playlist"],
+	desc = L["Play game music alongside the selected playlist when game music data is available for the current zone; otherwise play the playlist alone."],
+	width = "full",
+	type = "toggle",
+	set = function(info,val)
+		MusicBox.db.profile["game_music_with_playlist_"..info[1]] = val and true or nil
+		MusicBox:UpdateWorld(MusicBox:GetProfileType())
+	end,
+	get = function(info)
+		return MusicBox.db.profile["game_music_with_playlist_"..info[1]] == true
+	end,
+}
+
 local none = 
 {
 	name = WORLD,
 	type = "group",
 	args = 
 	{
-		playlist = Playlist
+		playlist = Playlist,
+		game_music_with_playlist = game_music_with_playlist,
 	}
 }
 
 local instance_playlist =
 {
 	playlist = Playlist,
+	game_music_with_playlist = game_music_with_playlist,
 	enable = 
 	{
 		name = ENABLE,
