@@ -77,6 +77,8 @@ local expansion_names =
 "Battle For Azeroth",
 "Shadowlands",
 "Dragonflight",
+"The War Within",
+"Midnight",
 }
 
 local expansion_list = 
@@ -88,6 +90,8 @@ local expansion_list =
 ["sound/music/battleforazeroth"] = 8,
 ["sound/music/shadowlands"] = 9,
 ["sound/music/dragonflight"] = 10,
+["sound/music/warwithin"] = 11,
+["sound/music/midnight"] = 12,
 }
 
 function MusicBox_Icon:TimerFeedback()
